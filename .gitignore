@@ -83,3 +83,4 @@ nunit-*.xml
 *.dbcache.v2
 *.vsidx
 *.db
+_scratch/

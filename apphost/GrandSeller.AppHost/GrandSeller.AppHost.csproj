@@ -1,5 +1,4 @@
 <Project Sdk="Microsoft.NET.Sdk">
-
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
@@ -7,7 +6,6 @@
     <Nullable>enable</Nullable>
     <UserSecretsId>fbfd63cf-676d-4865-920f-44d01a6734fc</UserSecretsId>
   </PropertyGroup>
-
   <ItemGroup>
     <PackageReference Include="Aspire.Hosting.AppHost" Version="17.0.1" />
     <PackageReference Include="Aspire.Hosting.Dotnet" Version="17.0.1" />
@@ -15,12 +13,8 @@
     <PackageReference Include="Aspire.Hosting.RabbitMQ" Version="17.0.1" />
     <PackageReference Include="Aspire.Hosting.Redis" Version="17.0.1" />
   </ItemGroup>
-
   <ItemGroup>
-    <ProjectReference Include="..\..\services\identity\GrandSeller.Identity.csproj" />
-    <ProjectReference Include="..\..\services\catalog\GrandSeller.Catalog.csproj" />
-    <ProjectReference Include="..\..\services\connectors\GrandSeller.Connectors.csproj" />
-    <ProjectReference Include="..\..\services\gateway\GrandSeller.Gateway.csproj" />
+    <ProjectReference Include="..\..\services\api\GrandSeller.Api.csproj" />
+    <ProjectReference Include="..\..\services\worker\GrandSeller.Worker.csproj" />
   </ItemGroup>
-
 </Project>

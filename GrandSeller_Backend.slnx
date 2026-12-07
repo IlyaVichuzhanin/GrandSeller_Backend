@@ -3,22 +3,15 @@
     <Project Path="apphost/GrandSeller.AppHost/GrandSeller.AppHost.csproj" />
   </Folder>
   <Folder Name="/buildingblocks/">
-    <Project Path="buildingblocks/GrandSeller.Auth/GrandSeller.Auth.csproj" />
-    <Project Path="buildingblocks/GrandSeller.Contracts/GrandSeller.Contracts.csproj" />
-    <Project Path="buildingblocks/GrandSeller.Messaging/GrandSeller.Messaging.csproj" />
+    <Project Path="buildingblocks/GrandSeller.Core/GrandSeller.Core.csproj" />
+    <Project Path="buildingblocks/GrandSeller.Infrastructure/GrandSeller.Infrastructure.csproj" />
     <Project Path="buildingblocks/GrandSeller.ServiceDefaults/GrandSeller.ServiceDefaults.csproj" />
   </Folder>
   <Folder Name="/services/" />
-  <Folder Name="/services/catalog/">
-    <Project Path="services/catalog/GrandSeller.Catalog.csproj" />
+  <Folder Name="/services/api/">
+    <Project Path="services/api/GrandSeller.Api.csproj" />
   </Folder>
-  <Folder Name="/services/connectors/">
-    <Project Path="services/connectors/GrandSeller.Connectors.csproj" />
-  </Folder>
-  <Folder Name="/services/gateway/">
-    <Project Path="services/gateway/GrandSeller.Gateway.csproj" />
-  </Folder>
-  <Folder Name="/services/identity/">
-    <Project Path="services/identity/GrandSeller.Identity.csproj" />
+  <Folder Name="/services/worker/">
+    <Project Path="services/worker/GrandSeller.Worker.csproj" />
   </Folder>
 </Solution>

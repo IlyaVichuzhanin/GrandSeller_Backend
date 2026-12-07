@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>dotnet-GrandSeller.Worker-55eefd2a-8b4a-4595-9db8-dab76d853209</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Aspire.StackExchange.Redis" Version="17.0.1" />
+    <PackageReference Include="Hangfire.AspNetCore" Version="1.8.25" />
+    <PackageReference Include="Hangfire.PostgreSql" Version="1.21.1" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.12" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\buildingblocks\GrandSeller.ServiceDefaults\GrandSeller.ServiceDefaults.csproj" />
+    <ProjectReference Include="..\..\buildingblocks\GrandSeller.Infrastructure\GrandSeller.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\buildingblocks\GrandSeller.Core\GrandSeller.Core.csproj" />
+  </ItemGroup>
+</Project>
