@@ -55,3 +55,33 @@ CodeCoverage/
 *.VisualState.xml
 TestResult.xml
 nunit-*.xml
+
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.vssscc
+*.vspscc
+
+# Build output
+[Bb]in/
+[Oo]bj/
+*.cache
+*.pdb
+*.exe
+*.dll
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Visual Studio Cache/Options
+*.dbcache.v2
+*.vsidx
+*.db
