@@ -1,0 +1,8 @@
+{
+  "appHost": {
+    "path": "apphost/GrandSeller.AppHost/GrandSeller.AppHost.csproj"
+  },
+  "sdk": {
+    "version": "17.0.1"
+  }
+}

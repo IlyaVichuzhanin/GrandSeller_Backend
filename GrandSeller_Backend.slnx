@@ -7,11 +7,18 @@
     <Project Path="buildingblocks/GrandSeller.Infrastructure/GrandSeller.Infrastructure.csproj" />
     <Project Path="buildingblocks/GrandSeller.ServiceDefaults/GrandSeller.ServiceDefaults.csproj" />
   </Folder>
+  <Folder Name="/deploy/">
+    <File Path=".env" />
+    <File Path="docker-compose.yml" />
+  </Folder>
   <Folder Name="/services/" />
   <Folder Name="/services/api/">
     <Project Path="services/api/GrandSeller.Api.csproj" />
   </Folder>
   <Folder Name="/services/worker/">
     <Project Path="services/worker/GrandSeller.Worker.csproj" />
+  </Folder>
+  <Folder Name="/services/worker/Jobs/">
+    <File Path="SyncOzonProductsJob.cs" />
   </Folder>
 </Solution>

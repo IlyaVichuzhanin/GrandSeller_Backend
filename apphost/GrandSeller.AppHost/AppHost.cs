@@ -1,28 +1,18 @@
 ﻿using Aspire.Hosting;
-using Aspire.Hosting.ApplicationModel;
 
 var builder = DistributedApplication.CreateBuilder(args);
 
-var pgPassword = builder.AddParameter("pg-password", secret: true);
+// БД и Redis живут в docker-compose (deploy/), Aspire только подключается.
+var db = builder.AddConnectionString("grandseller");
+var cache = builder.AddConnectionString("cache");
 
-var postgres = builder.AddPostgres("postgres", password: pgPassword)
-    .WithDataVolume()
-    .WithLifetime(ContainerLifetime.Persistent)
-    .WithPgAdmin();
-
-var db = postgres.AddDatabase("grandseller");
-
-var redis = builder.AddRedis("cache")
-    .WithDataVolume()
-    .WithLifetime(ContainerLifetime.Persistent);
-
-builder.AddProject("api", "../../services/api/GrandSeller.Api.csproj")
-    .WithReference(db).WaitFor(db)
-    .WithReference(redis)
+builder.AddDotnetProject("api", "../../services/api/GrandSeller.Api.csproj")
+    .WithReference(db)
+    .WithReference(cache)
     .WithExternalHttpEndpoints();
 
-builder.AddProject("worker", "../../services/worker/GrandSeller.Worker.csproj")
-    .WithReference(db).WaitFor(db)
-    .WithReference(redis);
+builder.AddDotnetProject("worker", "../../services/worker/GrandSeller.Worker.csproj")
+    .WithReference(db)
+    .WithReference(cache);
 
 builder.Build().Run();
