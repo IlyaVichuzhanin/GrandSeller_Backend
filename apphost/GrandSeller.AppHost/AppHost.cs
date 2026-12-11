@@ -9,6 +9,7 @@ var cache = builder.AddConnectionString("cache");
 builder.AddDotnetProject("api", "../../services/api/GrandSeller.Api.csproj")
     .WithReference(db)
     .WithReference(cache)
+    .WithHttpEndpoint(port: 5080, name: "http")
     .WithExternalHttpEndpoints();
 
 builder.AddDotnetProject("worker", "../../services/worker/GrandSeller.Worker.csproj")

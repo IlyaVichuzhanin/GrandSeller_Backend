@@ -23,16 +23,80 @@ namespace GrandSeller.Infrastructure.Persistence.Catalog.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("GrandSeller.Core.Modules.Catalog.Domain.ListingSku", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset?>("ExternalCreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("external_created_at");
+
+                    b.Property<Guid>("ListingId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("listing_id");
+
+                    b.Property<string>("QuantCode")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("quant_code");
+
+                    b.Property<string>("Scheme")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)")
+                        .HasColumnName("scheme");
+
+                    b.Property<long>("Sku")
+                        .HasColumnType("bigint")
+                        .HasColumnName("sku");
+
+                    b.Property<string>("Source")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("source");
+
+                    b.HasKey("Id")
+                        .HasName("pk_listing_skus");
+
+                    b.HasIndex("Sku")
+                        .HasDatabaseName("ix_listing_skus_sku");
+
+                    b.HasIndex("ListingId", "Sku")
+                        .IsUnique()
+                        .HasDatabaseName("ix_listing_skus_listing_id_sku");
+
+                    b.ToTable("listing_skus", "catalog");
+                });
+
             modelBuilder.Entity("GrandSeller.Core.Modules.Catalog.Domain.MarketListing", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
+                    b.Property<long>("DescriptionCategoryId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("description_category_id");
+
+                    b.Property<string>("ErrorsJson")
+                        .HasColumnType("jsonb")
+                        .HasColumnName("errors_json");
+
                     b.Property<string>("ExternalBarcode")
                         .HasMaxLength(64)
                         .HasColumnType("character varying(64)")
                         .HasColumnName("external_barcode");
+
+                    b.Property<DateTimeOffset?>("ExternalCreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("external_created_at");
+
+                    b.Property<string>("ExternalName")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("external_name");
 
                     b.Property<string>("ExternalOfferId")
                         .IsRequired()
@@ -40,14 +104,54 @@ namespace GrandSeller.Infrastructure.Persistence.Catalog.Migrations
                         .HasColumnType("character varying(128)")
                         .HasColumnName("external_offer_id");
 
+                    b.Property<long>("ExternalProductId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("external_product_id");
+
                     b.Property<string>("ExternalSku")
                         .HasMaxLength(128)
                         .HasColumnType("character varying(128)")
                         .HasColumnName("external_sku");
 
+                    b.Property<DateTimeOffset?>("ExternalUpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("external_updated_at");
+
+                    b.Property<bool>("HasPrice")
+                        .HasColumnType("boolean")
+                        .HasColumnName("has_price");
+
+                    b.Property<bool>("HasStock")
+                        .HasColumnType("boolean")
+                        .HasColumnName("has_stock");
+
                     b.Property<bool>("IsActive")
                         .HasColumnType("boolean")
                         .HasColumnName("is_active");
+
+                    b.Property<bool>("IsArchived")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_archived");
+
+                    b.Property<bool>("IsAutoArchived")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_auto_archived");
+
+                    b.Property<bool>("IsCreated")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_created");
+
+                    b.Property<bool>("IsDiscounted")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_discounted");
+
+                    b.Property<bool>("IsKgt")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_kgt");
+
+                    b.Property<bool>("IsSuper")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_super");
 
                     b.Property<DateTimeOffset>("LastSyncedAt")
                         .HasColumnType("timestamp with time zone")
@@ -59,13 +163,58 @@ namespace GrandSeller.Infrastructure.Persistence.Catalog.Migrations
                         .HasColumnType("character varying(32)")
                         .HasColumnName("marketplace");
 
+                    b.Property<int>("ModelCount")
+                        .HasColumnType("integer")
+                        .HasColumnName("model_count");
+
+                    b.Property<long>("ModelId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("model_id");
+
+                    b.Property<string>("ModerateStatus")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("moderate_status");
+
                     b.Property<Guid>("ProductId")
                         .HasColumnType("uuid")
                         .HasColumnName("product_id");
 
+                    b.Property<string>("Status")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("status");
+
+                    b.Property<string>("StatusDescription")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("status_description");
+
+                    b.Property<string>("StatusFailed")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("status_failed");
+
+                    b.Property<DateTimeOffset?>("StatusUpdatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("status_updated_at");
+
                     b.Property<Guid>("StoreId")
                         .HasColumnType("uuid")
                         .HasColumnName("store_id");
+
+                    b.Property<long>("TypeId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("type_id");
+
+                    b.Property<string>("ValidationStatus")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("validation_status");
+
+                    b.Property<decimal>("VolumeWeightKg")
+                        .HasColumnType("numeric(10,3)")
+                        .HasColumnName("volume_weight_kg");
 
                     b.HasKey("Id")
                         .HasName("pk_market_listings");
@@ -73,9 +222,15 @@ namespace GrandSeller.Infrastructure.Persistence.Catalog.Migrations
                     b.HasIndex("ProductId")
                         .HasDatabaseName("ix_market_listings_product_id");
 
+                    b.HasIndex("Status")
+                        .HasDatabaseName("ix_market_listings_status");
+
                     b.HasIndex("Marketplace", "StoreId", "ExternalOfferId")
                         .IsUnique()
                         .HasDatabaseName("ix_market_listings_marketplace_store_id_external_offer_id");
+
+                    b.HasIndex("Marketplace", "StoreId", "ExternalProductId")
+                        .HasDatabaseName("ix_market_listings_marketplace_store_id_external_product_id");
 
                     b.HasIndex("Marketplace", "StoreId", "ExternalSku")
                         .HasDatabaseName("ix_market_listings_marketplace_store_id_external_sku")
@@ -118,13 +273,6 @@ namespace GrandSeller.Infrastructure.Persistence.Catalog.Migrations
                         .HasColumnType("character varying(500)")
                         .HasColumnName("name");
 
-                    b.Property<byte[]>("RowVersion")
-                        .IsConcurrencyToken()
-                        .IsRequired()
-                        .ValueGeneratedOnAddOrUpdate()
-                        .HasColumnType("bytea")
-                        .HasColumnName("row_version");
-
                     b.Property<string>("Sku")
                         .IsRequired()
                         .HasMaxLength(64)
@@ -143,6 +291,12 @@ namespace GrandSeller.Infrastructure.Persistence.Catalog.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("width_mm");
 
+                    b.Property<uint>("xmin")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
                     b.HasKey("Id")
                         .HasName("pk_products");
 
@@ -151,6 +305,60 @@ namespace GrandSeller.Infrastructure.Persistence.Catalog.Migrations
                         .HasDatabaseName("ix_products_sku");
 
                     b.ToTable("products", "catalog");
+                });
+
+            modelBuilder.Entity("GrandSeller.Core.Modules.Catalog.Domain.ProductBarcode", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("Barcode")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("barcode");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<bool>("IsPrimary")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_primary");
+
+                    b.Property<Guid>("ProductId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("product_id");
+
+                    b.Property<string>("Source")
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)")
+                        .HasColumnName("source");
+
+                    b.HasKey("Id")
+                        .HasName("pk_product_barcodes");
+
+                    b.HasIndex("Barcode")
+                        .HasDatabaseName("ix_product_barcodes_barcode");
+
+                    b.HasIndex("ProductId", "Barcode")
+                        .IsUnique()
+                        .HasDatabaseName("ix_product_barcodes_product_id_barcode");
+
+                    b.ToTable("product_barcodes", "catalog");
+                });
+
+            modelBuilder.Entity("GrandSeller.Core.Modules.Catalog.Domain.ListingSku", b =>
+                {
+                    b.HasOne("GrandSeller.Core.Modules.Catalog.Domain.MarketListing", "Listing")
+                        .WithMany("Skus")
+                        .HasForeignKey("ListingId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_listing_skus_market_listings_listing_id");
+
+                    b.Navigation("Listing");
                 });
 
             modelBuilder.Entity("GrandSeller.Core.Modules.Catalog.Domain.MarketListing", b =>
@@ -165,8 +373,27 @@ namespace GrandSeller.Infrastructure.Persistence.Catalog.Migrations
                     b.Navigation("Product");
                 });
 
+            modelBuilder.Entity("GrandSeller.Core.Modules.Catalog.Domain.ProductBarcode", b =>
+                {
+                    b.HasOne("GrandSeller.Core.Modules.Catalog.Domain.Product", "Product")
+                        .WithMany("Barcodes")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_product_barcodes_products_product_id");
+
+                    b.Navigation("Product");
+                });
+
+            modelBuilder.Entity("GrandSeller.Core.Modules.Catalog.Domain.MarketListing", b =>
+                {
+                    b.Navigation("Skus");
+                });
+
             modelBuilder.Entity("GrandSeller.Core.Modules.Catalog.Domain.Product", b =>
                 {
+                    b.Navigation("Barcodes");
+
                     b.Navigation("Listings");
                 });
 #pragma warning restore 612, 618
